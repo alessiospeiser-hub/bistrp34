@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Bistro 34</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    /* ===== FONTS ===== */
+    @font-face {
+      font-family: "Finnmark";
+      font-display: fallback;
+      font-style: normal;
+      font-weight: normal;
+      src: url('fonts/finnmark-regular.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: "PlusJakartaSans";
+      font-display: fallback;
+      font-style: normal;
+      font-weight: normal;
+      src: url('fonts/plusjakartasans-regular.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: "PlusJakartaSans";
+      font-display: fallback;
+      font-style: normal;
+      font-weight: bold;
+      src: url('fonts/plusjakartasans-bold.woff2') format('woff2');
+    }
+
+    /* ===== CSS VARIABLES ===== */
+    :root {
+      --bistro34-color-emerald: #334632;
+      --bistro34-color-moss: #4B5C4A;
+      --bistro34-color-sage: #A7C7AC;
+      --bistro34-color-mint: #D2EBDD;
+      --bistro34-color-ochre: #C8983E;
+      --bistro34-color-blush: #F9E9DF;
+      --bistro34-color-ivory: #FFF7F3;
+      --bistro34-color-white: #FFFFFF;
+    }
+
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bistro34-color-emerald);
+      font-family: "PlusJakartaSans", sans-serif;
+      line-height: normal;
+      color: var(--bistro34-color-white);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    a {
+      color: var(--bistro34-color-white);
+      text-decoration: none;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: "Finnmark", sans-serif;
+      line-height: normal;
+      color: var(--bistro34-color-white);
+    }
+
+    h1 { font-size: 2.822rem; }
+    h2 { font-size: 2.645rem; }
+    h3 { font-size: 2.479rem; }
+
+    /* ===== LAYOUT ===== */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    /* ===== LOGO HEADER (mobile) ===== */
+    .logo-mobile {
+      display: none;
+      width: 100%;
+      justify-content: center;
+      padding: 1rem 0;
+    }
+    .logo-mobile img {
+      max-width: 80%;
+      margin: 0 auto;
+    }
+
+    /* ===== LOGO HEADER (desktop) ===== */
+    .logo-desktop {
+      display: flex;
+      width: 100%;
+      justify-content: center;
+      padding: 1rem 0;
+    }
+    .logo-desktop img {
+      max-width: 100%;
+      margin: 0 auto;
+    }
+
+    /* ===== HERO BANNER ===== */
+    .hero-banner {
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--bistro34-color-white);
+      position: relative;
+    }
+    .hero-banner .hero-content {
+      padding: 2rem 1rem;
+      width: 100%;
+    }
+    .hero-banner h1 {
+      font-family: "Finnmark", sans-serif;
+      font-size: 36px;
+      letter-spacing: normal;
+      text-transform: none;
+      line-height: normal;
+      margin-bottom: 1.5rem;
+    }
+
+    /* ===== BUTTONS ===== */
+    .btn {
+      display: inline-block;
+      font-family: "PlusJakartaSans", sans-serif;
+      text-transform: none;
+      line-height: normal;
+      padding: 0.75rem 1.5rem;
+      border: 2px solid var(--bistro34-color-white);
+      color: var(--bistro34-color-white);
+      background: transparent;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      font-size: 0.9rem;
+      letter-spacing: 0.5px;
+    }
+    .btn:hover, .btn:focus {
+      background-color: var(--bistro34-color-white);
+      color: var(--bistro34-color-emerald);
+    }
+
+    /* ===== SIDE IMAGE SECTION ===== */
+    .side-image-section {
+      background-color: var(--bistro34-color-emerald);
+      padding: 3rem 0;
+    }
+    .side-image-section .row {
+      display: flex;
+      align-items: stretch;
+      gap: 0;
+    }
+    .side-image-section .content-image {
+      flex: 1;
+      min-height: 400px;
+      background-size: cover;
+      background-position: center;
+    }
+    .side-image-section .main {
+      flex: 1;
+      padding: 3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .side-image-section .main h2 {
+      font-family: "Finnmark", sans-serif;
+      text-transform: none;
+      margin-bottom: 1.5rem;
+    }
+    .side-image-section .main p {
+      color: var(--bistro34-color-white);
+      margin-bottom: 1rem;
+      line-height: 1.6;
+    }
+    .side-image-section .main .btn {
+      align-self: flex-start;
+      margin-top: 1rem;
+    }
+
+    /* Image right layout */
+    .image-right .content-image {
+      order: 2;
+    }
+    .image-right .main {
+      order: 1;
+    }
+
+    /* Image left (default) */
+    .image-left .content-image {
+      order: 1;
+    }
+    .image-left .main {
+      order: 2;
+    }
+
+    /* ===== IMAGE GRID ===== */
+    .image-grid {
+      display: grid;
+      gap: 0;
+      background-color: var(--bistro34-color-emerald);
+    }
+    .image-grid.cols-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .image-grid.cols-4 {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .image-grid img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      aspect-ratio: 1/1;
+    }
+
+    /* ===== ABOUT SECTION ===== */
+    .about-section {
+      background-color: var(--bistro34-color-emerald);
+      padding: 3rem 1rem;
+      text-align: center;
+    }
+    .about-section h2 {
+      font-family: "Finnmark", sans-serif;
+      text-transform: none;
+      margin-bottom: 1.5rem;
+    }
+    .about-section p {
+      color: var(--bistro34-color-white);
+      max-width: 800px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    /* ===== DIVIDER BANNER ===== */
+    .divider-banner {
+      background-size: cover;
+      background-position: center;
+      height: 1vh;
+      min-height: 10px;
+    }
+
+    /* ===== CONTACT SECTION ===== */
+    .contact-section {
+      background-color: var(--bistro34-color-emerald);
+      padding: 3rem 1rem;
+    }
+    .contact-section .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .contact-section .col {
+      text-align: center;
+    }
+    .contact-section h2 {
+      font-family: "Finnmark", sans-serif;
+      text-transform: none;
+      margin-bottom: 1rem;
+    }
+    .contact-section p {
+      color: var(--bistro34-color-white);
+      line-height: 1.8;
+    }
+    .contact-section a {
+      color: var(--bistro34-color-white);
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background-color: var(--bistro34-color-moss);
+      color: var(--bistro34-color-white);
+      padding: 1.5rem 1rem;
+      text-align: center;
+      font-size: 0.85rem;
+    }
+    footer .copyright {
+      text-transform: none;
+    }
+    footer a {
+      color: var(--bistro34-color-white);
+      border: none;
+      margin: 0 0.5rem;
+    }
+    footer a:hover, footer a:focus {
+      text-decoration: underline;
+    }
+    footer .links {
+      margin-top: 0.5rem;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .logo-mobile {
+        display: flex;
+      }
+      .logo-desktop {
+        display: none;
+      }
+      .side-image-section .row {
+        flex-direction: column;
+      }
+      .side-image-section .content-image {
+        min-height: 250px;
+        order: 1 !important;
+      }
+      .side-image-section .main {
+        order: 2 !important;
+        padding: 2rem 1.5rem;
+      }
+      .image-grid.cols-3 {
+        grid-template-columns: 1fr;
+      }
+      .image-grid.cols-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .contact-section .row {
+        grid-template-columns: 1fr;
+      }
+      .hero-banner h1 {
+        font-size: 28px;
+      }
+      .about-section {
+        text-align: left;
+        padding: 2rem 1.5rem;
+      }
+      .about-section h2 {
+        text-align: left;
+      }
+    }
+
+    @media (min-width: 769px) {
+      .logo-mobile {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Logo (mobile) -->
+  <div class="logo-mobile">
+    <img src="images/bistrologotransparent.png" alt="Bistro 34">
+  </div>
+
+  <!-- Logo (desktop) -->
+  <div class="logo-desktop">
+    <img src="images/HEADER1.png" alt="Bistro 34">
+  </div>
+
+  <!-- Hero Banner -->
+  <header class="hero-banner" style="background-image: url('images/header-hero.png'); height: 30vh;">
+    <div class="hero-content">
+      <h1>
+        <span>Carefully crafted,<br>Thoughtfully designed,<br>Bistro 34</span>
+      </h1>
+      <a class="btn" href="mailto:bistro34@topgolfwien.com">TISCH RESERVIEREN</a>
+    </div>
+  </header>
+
+  <!-- A One of a Kind Bistro -->
+  <section class="side-image-section">
+    <div class="row image-right">
+      <div class="main">
+        <h2>A ONE OF A KIND BISTRO&nbsp;</h2>
+        <p>Im Bistro wird Genuss spürbar.<br>
+        Unsere Gerichte verbinden traditionelle Rezepte mit sorgfältig ausgewählten regionalen Zutaten. Authentisch, frisch und mit Liebe zum Detail.</p>
+        <p>Jeder Teller steht für die zeitlose Eleganz und die kulinarische Vielfalt unserer Küche.</p>
+        <a class="btn" href="https://topgolfwien.com/assets/pdf/Speisekarten/bistromen%C3%BC.pdf" target="_blank">SPEISEKARTE</a>
+      </div>
+      <div class="content-image" style="background-image: url('images/bistrobild.png');"></div>
+    </div>
+  </section>
+
+  <!-- 3 Food Images -->
+  <div class="image-grid cols-3">
+    <img src="images/1.jpg" alt="Bistro Gericht">
+    <img src="images/2.jpg" alt="Bistro Gericht">
+    <img src="images/3.jpg" alt="Bistro Gericht">
+  </div>
+
+  <!-- Drinks Section -->
+  <section class="side-image-section">
+    <div class="row image-left">
+      <div class="content-image" style="background-image: url('images/drinksbistro.png');"></div>
+      <div class="main">
+        <h2>DRINKS YOU CAN'T PUT DOWN</h2>
+        <p>An der Bar und im Bistro wird jeder Drink zum Highlight.<br>
+        Signature Cocktails, feine Aperitifs und wechselnde Specials – kreativ, perfekt abgestimmt und mit hochwertigen Zutaten gemixt.</p>
+        <p>Komm vorbei und entdecke deinen neuen Lieblingsdrink.</p>
+        <a class="btn" href="https://topgolfwien.com/assets/pdf/Speisekarten/drinks.pdf" target="_blank">&nbsp;DRINKS</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Divider -->
+  <div class="divider-banner" style="background-image: url('images/bistro12.png');"></div>
+
+  <!-- About Us -->
+  <section class="about-section">
+    <h2>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; ABOUT US</h2>
+    <p>Im Bistro 34 trifft entspannte Gastfreundschaft auf urbane Eleganz und schafft eine lebendige, zugängliche Atmosphäre für jeden Anlass. Die vielseitige Küche reicht von Tapas bis zu Signature Dishes und überzeugt mit handwerklicher Qualität sowie konstant gutem Geschmack. Abgerundet wird das Erlebnis durch ausgewählte Drinks, aufmerksamen Service und eine gelungene Balance aus Tradition und Moderne.</p>
+  </section>
+
+  <!-- 4 Gallery Images -->
+  <div class="image-grid cols-4">
+    <img src="images/bistro3.jpg" alt="Bistro 34">
+    <img src="images/bistro13.jpg" alt="Bistro 34">
+    <img src="images/bistro14.jpg" alt="Bistro 34">
+    <img src="images/bistro16.jpg" alt="Bistro 34">
+  </div>
+
+  <!-- Divider -->
+  <div class="divider-banner" style="background-image: url('images/bistro12.png');"></div>
+
+  <!-- Contact & Hours -->
+  <section class="contact-section">
+    <div class="row">
+      <div class="col">
+        <h2>KONTAKT</h2>
+        <p>
+          Bistro 34<br>
+          Wienerstraße 196<br>
+          2345 Brunn am Gebirge<br>
+          <a href="tel:+436764533163">+43 (0) 676 4533163</a><br>
+          bistro@topgolfwien.com
+        </p>
+      </div>
+      <div class="col">
+        <h2>ÖFFNUNGSZEITEN</h2>
+        <p>
+          Mittwoch bis Sonntag:<br>
+          11:30–14:00 Uhr<br>
+          17:30–21:30 Uhr<br><br>
+          Montag &amp; Dienstag geschlossen
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="copyright">
+      <span>&copy;2026 Bistro 34. All rights reserved.</span>
+      <div class="links">
+        <a href="https://topgolfwien.com/allgemeine-gesch%C3%A4ftsbedingungen/">AGB</a>
+        <a href="https://topgolfwien.com/impressum/">Impressum</a>
+        <a href="https://topgolfwien.com/datenschutz/">Datenschutz</a>
+        <a href="https://topgolfwien.com/haus-und-parkplatzordnung">Haus- und Parkplatzordnung</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
